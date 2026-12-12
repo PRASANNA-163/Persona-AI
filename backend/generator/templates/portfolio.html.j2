@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{{ name }} | Portfolio</title>
+<meta name="description" content="{{ meta_desc }}">
+<meta property="og:title" content="{{ name }} | Portfolio">
+<meta property="og:description" content="{{ meta_desc }}">
+<meta name="theme-color" content="{{ theme.bg1 }}">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='{{ theme.a1|replace('#','%23') }}'/%3E%3Ctext x='50' y='66' font-size='54' font-weight='700' text-anchor='middle' fill='{{ theme.btn_text|replace('#','%23') }}' font-family='sans-serif'%3E{{ initials[:1] }}%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="{{ tpl.fonts }}" rel="stylesheet">
+<style>:root{ {{ vars }};--font-head:{{ tpl.head }};--font-body:{{ tpl.body }} }</style>
+{% if inline %}<style>{{ css|safe }}</style>{% else %}<link rel="stylesheet" href="style.css">{% endif %}
+<script>window.__ie=function(i){var n=(i.getAttribute('data-alt')||'').split('|').filter(Boolean);if(n.length){i.setAttribute('data-alt',n.slice(1).join('|'));i.src=n[0];}else{var s=document.createElement('span');s.className='skill-fallback';s.textContent=i.getAttribute('data-letter')||'?';i.replaceWith(s);}};</script>
+</head>
+<body class="t-{{ tpl.css }}{% if theme.anim %} anim{% endif %}{% if theme.glass %} glassy{% endif %}{% if tpl.center %} hero-center{% endif %}" data-shape="{{ tpl.shape }}" data-dark="{{ 1 if theme.dark else 0 }}">
+<div class="progress" id="progress"></div>
+<canvas id="bg3d" aria-hidden="true"></canvas>
+
+<header class="nav" id="nav">
+  <div class="wrap nav-in">
+    <a href="#home" class="logo"><span class="gtext">{{ name }}</span></a>
+    <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    <nav class="links" id="links">
+      <a href="#home">Home</a><a href="#about">About</a>
+      {% if skills %}<a href="#skills">Skills</a>{% endif %}
+      {% if edu %}<a href="#education">Education</a>{% endif %}
+      {% if projects %}<a href="#work">Projects</a>{% endif %}
+      <a href="#contact" class="nav-cta">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="home">
+  <div class="wrap hero-grid">
+    <div class="hero-text">
+      {% if open_to_work %}<span class="badge"><i class="dot"></i>Available for work</span>{% endif %}
+      <p class="hello">Hi there, I'm</p>
+      <h1 class="gtext big">{{ name }}</h1>
+      <p class="typed-line"><span id="typed" data-roles="{{ roles|join('|') }}">{{ roles[0] if roles else '' }}</span><i class="caret"></i></p>
+      <div class="hero-btns">
+        {% if resume %}<a class="btn" href="{{ resume }}" target="_blank" rel="noopener">View resume</a>{% endif %}
+        <a class="btn ghost" href="#contact">Let's talk</a>
+      </div>
+    </div>
+    <div class="hero-art">
+      <div class="float"><div class="ring"><div class="ring-in">{{ avatar|safe }}</div></div></div>
+    </div>
+  </div>
+  <a href="#about" class="scroll-cue" aria-label="Scroll down"><span></span></a>
+</section>
+
+<section class="sec" id="about">
+  <div class="wrap">
+    <h2 class="title gtext">About me</h2>
+    <div class="about-grid">
+      <div class="photo tilt card">
+        {% if photo %}<img src="{{ photo }}" alt="{{ name }}">{% else %}{{ avatar2|safe }}{% endif %}
+      </div>
+      <div class="about-text">
+        <h3>I'm {{ name }}</h3>
+        {% if roles %}<p class="role">{{ roles[0] }}</p>{% endif %}
+        {% for p in about %}<p>{{ p }}</p>{% else %}<p>Welcome to my portfolio. Take a look at what I've been building.</p>{% endfor %}
+        <div class="stats">
+          {% for n, label in stats %}<div class="stat card"><b class="gtext" data-count="{{ n }}">0</b><span>{{ label }}</span></div>{% endfor %}
+        </div>
+        <ul class="info">
+          {% if email %}<li><span>Email</span><a href="mailto:{{ email }}">{{ email }}</a></li>{% endif %}
+          {% if phone %}<li><span>Phone</span>{{ phone }}</li>{% endif %}
+          {% if location %}<li><span>Location</span>{{ location }}</li>{% endif %}
+        </ul>
+        {% if resume %}<a class="btn" href="{{ resume }}" target="_blank" rel="noopener">View resume</a>{% endif %}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% if skills %}
+<section class="sec" id="skills">
+  <div class="wrap">
+    <h2 class="title gtext">Skills &amp; abilities</h2>
+    <p class="sub">Technologies and tools I work with.</p>
+    <div class="skills">
+      {% for s in skills %}
+      <div class="skill card tilt">
+        {% if s.urls %}<img class="skill-img" src="{{ s.urls[0] }}" data-alt="{{ s.urls[1:]|join('|') }}" data-letter="{{ s.name[:1]|upper }}" onerror="window.__ie(this)" alt="" loading="lazy" width="48" height="48">
+        {% else %}<span class="skill-fallback">{{ s.name[:1]|upper }}</span>{% endif %}
+        <span>{{ s.name }}</span>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+{% if edu %}
+<section class="sec" id="education">
+  <div class="wrap">
+    <h2 class="title gtext">My education</h2>
+    <div class="timeline">
+      {% for e in edu %}
+      <article class="edu card tilt">
+        {% if e.logo %}<img class="edu-logo" src="{{ e.logo }}" alt="{{ e.college }}" loading="lazy">{% else %}<span class="edu-logo ph">{{ (e.college or 'E')[:1] }}</span>{% endif %}
+        <div>
+          <h3>{{ e.title }}</h3>
+          <p class="college">{{ e.college }}</p>
+          <p class="meta">{% if e.years %}{{ e.years }}{% endif %}{% if e.years and e.status %} &middot; {% endif %}{% if e.status %}<span class="pill">{{ e.status }}</span>{% endif %}</p>
+          {% if e.details %}<p class="det">{{ e.details }}</p>{% endif %}
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+{% if projects %}
+<section class="sec" id="work">
+  <div class="wrap">
+    <h2 class="title gtext">Projects made</h2>
+    <p class="sub">Things I've built, and the problems they solve.</p>
+    <div class="carousel" id="carousel">
+      <div class="track" id="track">
+        {% for p in projects %}
+        <article class="slide"><div class="proj card tilt">
+          <div class="proj-img">{% if p.image %}<img src="{{ p.image }}" alt="{{ p.title }}" loading="lazy">{% else %}<div class="proj-ph gtext">{{ (p.title or 'P')[:1] }}</div>{% endif %}</div>
+          <div class="proj-body">
+            {% if p.tech %}<div class="chips">{% for t in p.tech %}<span class="chip">{{ t }}</span>{% endfor %}</div>{% endif %}
+            <h3>{{ p.title }}</h3>
+            <p>{{ p.description }}</p>
+            <div class="proj-links">
+              {% if p.github %}<a class="btn sm ghost" href="{{ p.github }}" target="_blank" rel="noopener">GitHub</a>{% endif %}
+              {% if p.live_demo %}<a class="btn sm" href="{{ p.live_demo }}" target="_blank" rel="noopener">Live demo</a>{% endif %}
+            </div>
+          </div>
+        </div></article>
+        {% endfor %}
+      </div>
+      {% if projects|length > 1 %}
+      <div class="car-ctl">
+        <button class="car-btn" id="prev" aria-label="Previous project">&#8592;</button>
+        <div class="dots" id="dots"></div>
+        <button class="car-btn" id="next" aria-label="Next project">&#8594;</button>
+      </div>
+      {% endif %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<section class="sec" id="contact">
+  <div class="wrap">
+    <h2 class="title gtext">Let's connect</h2>
+    <p class="sub">Open to opportunities, collaborations and interesting projects.</p>
+    <div class="contact-grid">
+      <div class="contact-info">
+        {% if email %}<div class="ci card"><span>Email</span><a href="mailto:{{ email }}">{{ email }}</a></div>{% endif %}
+        {% if phone %}<div class="ci card"><span>Phone</span><a href="tel:{{ phone }}">{{ phone }}</a></div>{% endif %}
+        {% if location %}<div class="ci card"><span>Location</span>{{ location }}</div>{% endif %}
+        {% if socials %}<div class="socials">{% for label, url in socials %}<a class="btn sm ghost" href="{{ url }}" target="_blank" rel="noopener">{{ label }}</a>{% endfor %}</div>{% endif %}
+      </div>
+      <form class="cform card" id="cform" data-to="{{ email }}">
+        <label>Name<input name="name" required maxlength="80" autocomplete="name"></label>
+        <label>Email<input name="email" type="email" required maxlength="120" autocomplete="email"></label>
+        <label>Subject<input name="subject" required maxlength="120"></label>
+        <label>Message<textarea name="message" rows="4" required maxlength="1500"></textarea></label>
+        <button class="btn" type="submit">Send message</button>
+        <p class="hint">This opens your email app with the message ready to send.</p>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p class="gtext fname">{{ name }}</p>
+    <p>Thank you for visiting my portfolio.</p>
+    <p class="small">&copy; {{ year }} {{ name }}. Made with Persona AI.</p>
+  </div>
+</footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
+{% if inline %}<script defer>{{ js|safe }}</script>{% else %}<script src="script.js" defer></script>{% endif %}
+</body>
+</html>

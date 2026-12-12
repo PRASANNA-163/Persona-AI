@@ -1,0 +1,20 @@
+.env
+.env.local
+node_modules/
+dist/
+venv/
+__pycache__/
+backend/data/*.json
+*.pyc
+.pytest_cache/
+
+# Node
+node_modules/
+dist/
+
+# Build and editor files
+.vscode/
+.idea/
+
+# Local data
+backend/data/

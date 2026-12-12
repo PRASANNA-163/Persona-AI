@@ -1,0 +1,56 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root { --ink: #22394a; --canvas: #e6eff5; --brand: #3f7ba6; --brand2: #6a78c9; --peach: #e8a58c; }
+html { scroll-behavior: smooth; }
+body { margin: 0; font-family: 'Figtree', system-ui, sans-serif; background: var(--canvas); color: var(--ink); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+h1, h2, h3, .font-display { font-family: 'Bricolage Grotesque', system-ui, sans-serif; letter-spacing: -0.02em; }
+:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+::selection { background: #c9dcec; }
+
+@layer components {
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 font-semibold text-sm transition duration-300 disabled:opacity-50 disabled:cursor-not-allowed select-none; }
+  .btn-primary { @apply btn text-white shadow-lg shadow-brand/30 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-brand/40; background: linear-gradient(105deg, #3f7ba6, #6a78c9 70%, #8a78c4); background-size: 140% 100%; background-position: 0 0; }
+  .btn-primary:hover { background-position: 100% 0; }
+  .btn-ghost { @apply btn border border-ink/20 bg-white/70 text-ink backdrop-blur hover:bg-white/95 hover:border-brand/60; }
+  .btn-sm { @apply px-4 py-2 text-xs; }
+  .input { @apply w-full rounded-xl border border-ink/15 bg-white/85 px-4 py-3 text-sm text-ink placeholder:text-ink/40 transition focus:border-brand focus:bg-white focus:outline-none focus:ring-4 focus:ring-brand/15; }
+  .label { @apply mb-1.5 block text-sm font-semibold text-ink/80; }
+  .card { @apply rounded-3xl border border-white/70 bg-white/60 backdrop-blur-xl; box-shadow: 0 10px 40px -18px rgba(34, 57, 74, .35), inset 0 1px 0 rgba(255,255,255,.8); }
+  .gtext { background: linear-gradient(100deg, #2f6a96, #6a78c9 50%, #d9856b 100%); background-size: 200% auto; -webkit-background-clip: text; background-clip: text; color: transparent; animation: shimmer 9s ease-in-out infinite alternate; }
+}
+@keyframes shimmer { to { background-position: 100% center; } }
+
+/* ============ calm moving sky (palette sampled from the reference photo) ============ */
+.sky { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none;
+  background: linear-gradient(180deg, #8fb4c8 0%, #b3cfdd 22%, #d6e5ec 46%, #e9ebe8 66%, #f5e9df 84%, #f8ede4 100%); }
+.sky-sun { position: absolute; left: -12vw; bottom: 8vh; width: 70vw; height: 70vw; max-width: 900px; max-height: 900px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(255,244,226,.95) 0%, rgba(255,236,210,.55) 32%, rgba(255,236,210,0) 68%); animation: breathe 14s ease-in-out infinite; }
+@keyframes breathe { 50% { transform: scale(1.08); opacity: .82; } }
+.sky-haze { position: absolute; inset: 0; background: radial-gradient(70% 40% at 80% 6%, rgba(255,255,255,.55), transparent 70%); animation: breathe 18s ease-in-out infinite reverse; }
+
+.cloud { position: absolute; left: 0; width: var(--w); height: calc(var(--w) * .26); border-radius: 999px; background: linear-gradient(#fff, #f1f6f9); opacity: var(--o, .75); filter: blur(1.2px);
+  animation: drift var(--t) linear infinite; animation-delay: var(--d); will-change: transform; }
+.cloud::before, .cloud::after { content: ''; position: absolute; background: #fff; border-radius: 50%; }
+.cloud::before { width: 46%; height: 170%; top: -78%; left: 14%; }
+.cloud::after { width: 34%; height: 130%; top: -52%; right: 16%; }
+@keyframes drift { from { transform: translateX(-35vw); } to { transform: translateX(115vw); } }
+
+.sea { position: absolute; left: 0; right: 0; bottom: 0; }
+.sea-track { position: absolute; bottom: 0; left: 0; width: calc(100% + 1200px); height: 100%; background-repeat: repeat-x; background-size: 1200px 100%; background-position: 0 100%; will-change: transform; animation: sea var(--t) linear infinite; }
+@keyframes sea { to { transform: translateX(-1200px); } }
+
+.mote { position: absolute; bottom: -12px; width: var(--s); height: var(--s); border-radius: 50%; background: #fff; box-shadow: 0 0 10px 3px rgba(255,255,255,.85);
+  opacity: 0; animation: rise var(--t) ease-in-out infinite; animation-delay: var(--d); }
+@keyframes rise { 0% { transform: translate(0, 0); opacity: 0; } 12% { opacity: .85; } 50% { transform: translate(18px, -50vh); } 88% { opacity: .5; } 100% { transform: translate(-14px, -108vh); opacity: 0; } }
+
+/* soft card entrance */
+@keyframes floaty { 50% { transform: translateY(-10px); } }
+.floaty { animation: floaty 7s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .sky *, .gtext, .floaty { animation: none !important; }
+  .mote { display: none; }
+  * { scroll-behavior: auto !important; }
+}
